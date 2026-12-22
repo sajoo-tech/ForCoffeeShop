@@ -1,0 +1,80 @@
+/* FOR COFFEE — design guide integration layer
+   Loaded after globals.css so shared visual rules stay centralized. */
+:root{
+  --fc-ivory:#FAF9F6;--fc-white:#FFFFFF;--fc-platinum:#E5E7E9;
+  --fc-gold:#C8A96B;--fc-graphite:#25272B;--fc-muted:#777B80;--fc-silver:#D9DDE1;
+  --fc-heading:'Cormorant Garamond',Georgia,serif;--fc-body:'Manrope',Arial,sans-serif;
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--fc-ivory);color:var(--fc-graphite);font-family:var(--fc-body)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--fc-gold);outline-offset:4px}
+.site-header{
+  position:sticky;top:0;z-index:100;height:78px;padding:0 clamp(18px,5vw,76px);
+  display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;
+  background:rgba(250,249,246,.96);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(217,221,225,.85)
+}
+.site-header .wordmark,.site-footer .wordmark{
+  display:inline-flex;align-items:center;white-space:nowrap;font-family:var(--fc-heading);
+  font-size:clamp(22px,2vw,29px);font-weight:600;letter-spacing:-.045em;color:var(--fc-graphite)
+}
+.site-header .wordmark span,.site-footer .wordmark span{font:10px var(--fc-body);color:var(--fc-gold);margin-left:4px}
+.site-header .desktop-nav{justify-content:center;gap:clamp(12px,1.7vw,26px);font-size:10px}
+.site-header .header-actions{display:flex;align-items:center;gap:18px}
+.site-header .header-cart{font-size:10px;white-space:nowrap}
+.site-header .header-action{padding:11px 14px;border:1px solid var(--fc-silver);border-radius:2px;font-size:10px;white-space:nowrap}
+.site-header .header-action:hover{background:var(--fc-graphite);color:white;border-color:var(--fc-graphite)}
+.mobile-menu-toggle{display:none}
+.mobile-menu{display:none}
+.site-footer{padding:58px clamp(22px,7vw,100px) 26px;background:#25272B;color:white}
+.footer-top{display:grid;grid-template-columns:minmax(180px,.8fr) 1.2fr;gap:30px;align-items:center;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.18)}
+.site-footer .wordmark{font-size:clamp(30px,3vw,42px);color:#fff}
+.footer-top p{max-width:320px;margin:0;font:400 21px/1.35 var(--fc-heading);color:#e6e4df}
+.footer-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:30px 0}
+.footer-links a{font-size:11px;color:#e7e6e2}
+.site-footer>small{display:block;border-top:1px solid rgba(255,255,255,.18);padding-top:20px;font-size:9px;letter-spacing:.08em;color:#c4c5c6}
+.home .collection-preview,.home .brand-statement,.home .craft-section,.home .values-section,.home .academy,.home .closing-note{scroll-margin-top:90px}
+.home .collection-preview{padding-top:clamp(64px,7vw,100px);padding-bottom:clamp(70px,8vw,110px)}
+.home .product-art-editorial{background:#fff;border:1px solid var(--fc-silver)}
+.home .product-art-editorial img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12px;z-index:1}
+.home .product-art-editorial:before,.home .product-art-editorial:after{z-index:0;pointer-events:none}
+.home .product-art-editorial .product-art-brand,.home .product-art-editorial .product-art-origin{display:none}
+.home .product-art-editorial small{z-index:2;color:var(--fc-muted)}
+.home .product-card h3{color:var(--fc-graphite)}
+.home .academy{background:linear-gradient(120deg,#F0F1EF,#E5E7E9)}
+.home .academy .button-light{border:1px solid var(--fc-silver)}
+.home .hero-editorial .button-dark{transition:background .2s ease,transform .2s ease}
+.home .hero-editorial .button-dark:hover{background:#3b3d40;transform:translateY(-2px)}
+@media(max-width:1050px){
+ .site-header{grid-template-columns:auto 1fr auto;gap:14px}
+ .site-header .desktop-nav{gap:12px;font-size:9px}
+ .site-header .header-action{display:none}
+}
+@media(max-width:700px){
+ .site-header{height:68px;padding:0 18px;grid-template-columns:42px 1fr 42px;gap:8px}
+ .site-header>.wordmark{grid-column:2;grid-row:1;justify-self:center;font-size:25px}
+ .site-header .desktop-nav{display:none}
+ .site-header .header-actions{grid-column:3;grid-row:1;justify-self:end}
+ .site-header .header-cart{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--fc-silver);border-radius:50%;font-size:0}
+ .site-header .header-cart span{font-size:16px}
+ .mobile-menu-toggle{grid-column:1;grid-row:1;display:flex;width:40px;height:40px;border:1px solid var(--fc-silver);border-radius:50%;background:transparent;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+ .mobile-menu-toggle span{width:17px;background:var(--fc-graphite)}
+ .mobile-menu{position:absolute;display:flex;flex-direction:column;top:calc(100% + 1px);left:0;right:0;padding:10px 22px 24px;background:var(--fc-ivory);border-bottom:1px solid var(--fc-silver);box-shadow:0 16px 30px rgba(37,39,43,.08)}
+ .mobile-menu a{display:flex;justify-content:space-between;align-items:center;padding:15px 2px;border-bottom:1px solid var(--fc-silver);font-size:13px}
+ .mobile-menu a span{color:var(--fc-gold)}
+ .site-footer{padding:42px 22px 22px}
+ .footer-top{grid-template-columns:1fr;gap:12px;padding-bottom:25px}
+ .site-footer .wordmark{font-size:34px}
+ .footer-top p{font-size:20px}
+ .footer-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;padding:24px 0}
+ .site-footer>small{font-size:8px;line-height:1.8}
+ .home .product-art-editorial{height:min(112vw,420px)}
+ .home .collection-preview .product-grid{gap:30px}
+}
+@media(min-width:701px) and (max-width:1000px){
+ .footer-links{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
