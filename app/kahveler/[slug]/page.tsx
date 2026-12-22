@@ -1,3 +1,5 @@
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { products } from "@/lib/products";
@@ -13,11 +15,7 @@ export default async function CoffeeDetailPage({ params }: { params: Promise<{ s
 
   return (
     <main className="detail-page">
-      <header className="catalog-header">
-        <Link className="wordmark" href="/">FOR COFFEE<span>®</span></Link>
-        <nav aria-label="Ana menü"><Link href="/kahveler">Kahveler</Link><Link href="/#akademi">Kahve Akademisi</Link><Link href="/#hikaye">Hikâyemiz</Link></nav>
-        <Link className="header-action" href="/kahveler">Koleksiyona dön ↗</Link>
-      </header>
+      <SiteHeader/>
       <div className="detail-breadcrumb"><Link href="/">Ana sayfa</Link> / <Link href="/kahveler">Kahveler</Link> / {product.name}</div>
       <section className="detail-layout">
         <div className="detail-art"><span>FOR COFFEE</span><small>SINGLE ORIGIN · ROASTERY</small></div>
@@ -30,7 +28,7 @@ export default async function CoffeeDetailPage({ params }: { params: Promise<{ s
           <Link className="button button-dark" href="/kahveler">Diğer kahveleri keşfet ↗</Link>
         </div>
       </section>
-      <footer className="catalog-footer"><Link className="wordmark" href="/">FOR COFFEE<span>®</span></Link><p>Specialty coffee. Thoughtfully crafted.</p><small>© {new Date().getFullYear()} FOR COFFEE. Tüm hakları saklıdır.</small></footer>
+      <SiteFooter/>
     </main>
   );
 }
