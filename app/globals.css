@@ -170,3 +170,16 @@
 .contact-panel{padding:70px 24px 80px;display:block}.contact-panel .button{margin-top:22px}
 }
 @media(min-width:701px) and (max-width:1000px){.desktop-nav{gap:14px;font-size:9px}.content-hero{padding-left:7vw}.topic-grid{padding-left:6vw;padding-right:6vw}}
+
+
+.journal-grid{padding:80px 8vw 110px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.journal-grid article>.eyebrow{margin:22px 0 8px}.journal-grid h2{font:500 30px var(--heading);margin:0 0 10px}.journal-grid article>p:not(.eyebrow){font-size:11px;line-height:1.8;color:var(--muted);min-height:42px}
+.journal-art{height:300px;background:linear-gradient(145deg,#E5E7E8,#F1F0EC);display:flex;align-items:center;justify-content:center;position:relative;color:#999;font:italic 22px var(--heading);letter-spacing:.12em}
+.journal-art-2{background:linear-gradient(145deg,#F0EFEB,#E1E4E5)}.journal-art-3{background:linear-gradient(145deg,#E4E6E6,#F4F3F0)}
+.journal-art small{position:absolute;right:16px;bottom:16px;font:9px var(--body)}
+.faq-list{padding:70px 10vw 110px;background:#fff}
+.faq-list details{border-bottom:1px solid var(--silver);padding:22px 0}
+.faq-list summary{display:grid;grid-template-columns:48px 1fr 20px;align-items:center;list-style:none;cursor:pointer;font:500 24px var(--heading)}
+.faq-list summary::-webkit-details-marker{display:none}.faq-list summary span{font:9px var(--body);color:var(--gold)}.faq-list summary b{font:400 18px var(--body);color:var(--gold)}
+.faq-list details>p{padding:8px 35px 0 48px;max-width:760px;color:var(--muted);font-size:12px;line-height:2}
+@media(max-width:700px){.journal-grid{padding:55px 20px 80px;grid-template-columns:1fr;gap:38px}.journal-art{height:280px}.faq-list{padding:50px 24px 80px}.faq-list summary{font-size:21px;grid-template-columns:32px 1fr 20px}.faq-list details>p{padding-left:32px}}
