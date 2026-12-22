@@ -1,16 +1,14 @@
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import Link from "next/link";
+import {coffeeProducts} from "@/lib/products";
 const highlights = [
   { number: "01", title: "Kaynağı belli", text: "Her kahvenin yetiştiği bölgeyi, çiftliğini ve karakterini önemsiyoruz." },
   { number: "02", title: "Özenle kavrulmuş", text: "Çekirdeğin potansiyelini ortaya çıkaran kontrollü kavurma yaklaşımı." },
   { number: "03", title: "Bilgiyle paylaşılan", text: "Kahveyi yalnızca sunmuyor, keşfetmeniz için bilgisini de paylaşıyoruz." }
 ];
 
-const coffees = [
-  { name: "Guatemala Antigua", notes: "Sütlü çikolata · Badem · Karamel", origin: "GUATEMALA", code: "01" },
-  { name: "Colombia Huila", notes: "Kırmızı meyveler · Kakao · Bal", origin: "COLOMBIA", code: "02" },
-  { name: "Ethiopia Sidamo", notes: "Yasemin · Bergamot · Şeftali", origin: "ETHIOPIA", code: "03" }
-];
+
 
 export default function Home() {
   return <main className="home">
@@ -38,9 +36,9 @@ export default function Home() {
 
     <section className="collection-preview" id="kahveler">
       <div className="section-heading"><div><p className="eyebrow">THE FOR COFFEE SELECTION</p><h2>Keşfedilmeyi bekleyen<br/><em>karakterler.</em></h2></div><a href="/kahveler">Tüm kahveler <span>↗</span></a></div>
-      <div className="product-grid">{coffees.map((coffee, i) => <article className="product-card" key={coffee.name}>
-        <a className={`product-art product-art-editorial art-${i+1}`} href="/kahveler"><span className="product-art-brand">FOR COFFEE</span><span className="product-art-origin">{coffee.origin}</span><small>№ {coffee.code}</small></a>
-        <div className="product-meta"><p className="eyebrow">SINGLE ORIGIN</p><span>{coffee.code} / 03</span></div><h3>{coffee.name}</h3><p className="notes">{coffee.notes}</p><a className="text-link" href="/kahveler">Kahveyi keşfet ↗</a>
+      <div className="product-grid">{coffeeProducts.filter(p=>p.category==="single-origin").slice(0,3).map((coffee, i) => <article className="product-card" key={coffee.slug}>
+        <Link className={`product-art product-art-editorial art-${i+1}`} href={`/kahveler/${coffee.slug}`}><img src={coffee.images[0]} alt={coffee.name} loading="lazy"/><span className="product-art-brand">FOR COFFEE</span><span className="product-art-origin">{coffee.origin}</span><small>№ {(i+1).toString().padStart(2,"0")}</small></Link>
+        <div className="product-meta"><p className="eyebrow">{coffee.categoryLabel}</p><span>{(i+1).toString().padStart(2,"0")} / 03</span></div><h3>{coffee.name}</h3><p className="notes">{coffee.description}</p><Link className="text-link" href={`/kahveler/${coffee.slug}`}>Kahveyi keşfet ↗</Link>
       </article>)}</div>
     </section>
 
