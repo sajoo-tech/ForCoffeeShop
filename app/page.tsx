@@ -1,3 +1,5 @@
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 const highlights = [
   { number: "01", title: "Kaynağı belli", text: "Her kahvenin yetiştiği bölgeyi, çiftliğini ve karakterini önemsiyoruz." },
   { number: "02", title: "Özenle kavrulmuş", text: "Çekirdeğin potansiyelini ortaya çıkaran kontrollü kavurma yaklaşımı." },
@@ -12,11 +14,7 @@ const coffees = [
 
 export default function Home() {
   return <main className="home">
-    <header className="site-header">
-      <a className="wordmark" href="/">FOR COFFEE<span>®</span></a>
-      <nav aria-label="Ana sayfa bağlantıları"><a href="/kahveler">Kahveler</a><a href="#akademi">Kahve Akademisi</a><a href="#hikaye">Hikâyemiz</a></nav>
-      <a className="header-action" href="/kahveler">Koleksiyonu keşfet <span>↗</span></a>
-    </header>
+    <SiteHeader/>
 
     <section className="hero hero-editorial">
       <div className="hero-main">
@@ -60,6 +58,6 @@ export default function Home() {
 
     <section className="closing-note"><p className="eyebrow">A GOOD CUP. A GOOD STORY.</p><h2>Her gün, yeni bir<br/><em>keşif.</em></h2><a href="/kahveler" className="text-link">FOR COFFEE koleksiyonunu keşfet ↗</a></section>
 
-    <footer className="home-footer"><a className="wordmark" href="/">FOR COFFEE<span>®</span></a><p>Specialty coffee. Thoughtfully crafted.</p><small>© {new Date().getFullYear()} FOR COFFEE. Tüm hakları saklıdır.</small></footer>
+    <SiteFooter/>
   </main>;
 }
