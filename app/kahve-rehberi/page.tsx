@@ -1,0 +1,4 @@
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+export const metadata = { title: "Kahve Rehberi | FOR COFFEE", description: "Kahve kökenleri, demleme ve kavurma hakkında rehber." };
+export default function GuidePage(){return <main className="content-page"><SiteHeader/><section className="content-hero"><p className="eyebrow">THE COFFEE JOURNAL</p><h1>Merak edin.<br/><em>Keşfedin.</em></h1><p>Kahve ülkeleri, çekirdek çeşitleri, demleme ve kavurma üzerine bilgi notları.</p></section><section className="topic-grid">{[{n:"01",t:"Kahve kökenleri",d:"Dünyanın farklı kahve bölgelerini tanıyın."},{n:"02",t:"Demleme rehberi",d:"Ekipman, oran, öğütüm ve su hakkında temel bilgiler."},{n:"03",t:"Kavurma notları",d:"Kavurma seviyeleri ve fincandaki etkileri."}].map(x=><article key={x.n}><span>{x.n}</span><h2>{x.t}</h2><p>{x.d}</p><small>YAKINDA</small></article>)}</section><SiteFooter/></main>}
