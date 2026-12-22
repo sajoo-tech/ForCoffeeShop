@@ -46,7 +46,7 @@ export default function Home() {
 
     <section className="craft-section">
       <div className="craft-visual"><div className="craft-visual-inner"><span className="craft-monogram">F</span><span className="craft-caption">COFFEE IS A CRAFT</span><span className="craft-serial">FC — 001</span></div></div>
-      <div className="craft-copy"><p className="eyebrow">FROM GREEN TO GOLD</p><h2>Her çekirdeğin<br/>anlatacak bir<br/><em>hikâyesi var.</em></h2><p>Kavurma, bizim için yalnızca bir işlem değil; çekirdeğin yetiştiği toprağa ve emeğe duyulan saygının devamı.</p><a className="text-link" href="#akademi">Kavurma yaklaşımımızı keşfet ↗</a></div>
+      <div className="craft-copy"><p className="eyebrow">FROM GREEN TO GOLD</p><h2>Her çekirdeğin<br/>anlatacak bir<br/><em>hikâyesi var.</em></h2><p>Kavurma, bizim için yalnızca bir işlem değil; çekirdeğin yetiştiği toprağa ve emeğe duyulan saygının devamı.</p><a className="text-link" href="/kahve-akademisi">Kavurma yaklaşımımızı keşfet ↗</a></div>
     </section>
 
     <section className="values-section">
@@ -54,7 +54,7 @@ export default function Home() {
       <div className="values-list">{highlights.map((item) => <article className="value-item" key={item.number}><span>{item.number}</span><div><h3>{item.title}</h3><p>{item.text}</p></div><b>↗</b></article>)}</div>
     </section>
 
-    <section className="academy" id="akademi"><div className="academy-inner"><p className="eyebrow">COFFEE ROASTING ACADEMY</p><h2>Kahvenin dilini<br/><em>birlikte öğrenelim.</em></h2><p>Kavurmadan demlemeye, çekirdeğin yolculuğunu keşfedin. Merak edenler ve profesyoneller için bilgi, deneyim ve ilham.</p><a className="button button-light" href="#akademi">Akademiyi keşfet <span>↗</span></a></div><span className="academy-mark">FC / ACADEMY</span></section>
+    <section className="academy" id="akademi"><div className="academy-inner"><p className="eyebrow">COFFEE ROASTING ACADEMY</p><h2>Kahvenin dilini<br/><em>birlikte öğrenelim.</em></h2><p>Kavurmadan demlemeye, çekirdeğin yolculuğunu keşfedin. Merak edenler ve profesyoneller için bilgi, deneyim ve ilham.</p><a className="button button-light" href="/kahve-akademisi">Akademiyi keşfet <span>↗</span></a></div><span className="academy-mark">FC / ACADEMY</span></section>
 
     <section className="closing-note"><p className="eyebrow">A GOOD CUP. A GOOD STORY.</p><h2>Her gün, yeni bir<br/><em>keşif.</em></h2><a href="/kahveler" className="text-link">FOR COFFEE koleksiyonunu keşfet ↗</a></section>
 
