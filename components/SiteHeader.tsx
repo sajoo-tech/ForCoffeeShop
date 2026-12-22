@@ -17,7 +17,7 @@ export default function SiteHeader() {
   return <header className="site-header">
     <Link className="wordmark" href="/">FOR COFFEE<span>®</span></Link>
     <nav className="desktop-nav" aria-label="Ana menü">{links.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}</nav>
-    <Link className="header-action" href="/kahveler">Koleksiyonu keşfet <span>↗</span></Link>
+    <div className="header-actions"><Link className="header-cart" href="/sepet" aria-label="Sepetim">Sepet <span>↗</span></Link><Link className="header-action" href="/kahveler">Koleksiyonu keşfet <span>↗</span></Link></div>
     <button className="mobile-menu-toggle" type="button" aria-expanded={open} aria-label={open ? "Menüyü kapat" : "Menüyü aç"} onClick={() => setOpen(!open)}><span></span><span></span></button>
     {open && <nav className="mobile-menu" aria-label="Mobil menü">{links.map((item) => <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}<span>↗</span></Link>)}</nav>}
   </header>;
