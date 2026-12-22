@@ -1,0 +1,11 @@
+"use client";
+import {useMemo,useState} from "react";
+import Link from "next/link";
+import type {CoffeeProduct} from "@/lib/products";
+type Filter="all"|"single-origin"|"espresso-blend"|"filter-blend";
+export default function CoffeeCatalog({products}:{products:CoffeeProduct[]}){
+ const [filter,setFilter]=useState<Filter>("all");const [query,setQuery]=useState("");
+ const shown=useMemo(()=>products.filter(p=>(filter==="all"||p.category===filter)&&[p.name,p.origin,p.categoryLabel].join(" ").toLocaleLowerCase("tr").includes(query.toLocaleLowerCase("tr"))),[products,filter,query]);
+ const filters:[Filter,string][]=[["all","Tüm kahveler"],["single-origin","Single Origin"],["espresso-blend","Espresso harmanları"],["filter-blend","Filtre harmanları"]];
+ return <><div className="catalog-controls"><div className="catalog-filters" role="group" aria-label="Kahve kategorisi">{filters.map(([value,label])=><button type="button" key={value} className={filter===value?"active":""} onClick={()=>setFilter(value)}>{label}</button>)}</div><label className="catalog-search"><span>⌕</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Kahve veya ülke ara..." aria-label="Kahve veya ülke ara"/></label></div><div className="catalog-toolbar"><span>{filter==="all"?"Tüm kahveler":filters.find(x=>x[0]===filter)?.[1]}</span><span>{shown.length} ürün</span></div>{shown.length?<div className="catalog-grid">{shown.map((product,index)=><article className="catalog-card" key={product.slug}><Link className={`catalog-art catalog-art-${(index%4)+1}`} href={`/kahveler/${product.slug}`} aria-label={`${product.name} ürün detayları`}><span>FOR COFFEE</span><small>№ {(index+1).toString().padStart(2,"0")}</small></Link><p className="eyebrow">{product.categoryLabel}</p><h2><Link href={`/kahveler/${product.slug}`}>{product.name}</Link></h2><p className="catalog-origin">{product.origin}</p>{product.tastingNotes&&<p className="catalog-notes">{product.tastingNotes}</p>}<Link className="catalog-link" href={`/kahveler/${product.slug}`}>Ürünü incele ↗</Link></article>)}</div>:<div className="catalog-empty"><h2>Aradığınız kahveyi bulamadık.</h2><p>Arama kelimesini değiştirebilir veya farklı bir kategori seçebilirsiniz.</p><button type="button" onClick={()=>{setFilter("all");setQuery("")}}>Filtreleri temizle</button></div>}</>;
+}
