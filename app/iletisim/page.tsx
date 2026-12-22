@@ -1,0 +1,4 @@
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+export const metadata = { title: "İletişim | FOR COFFEE", description: "FOR COFFEE ile iletişime geçin." };
+export default function ContactPage(){return <main className="content-page"><SiteHeader/><section className="content-hero"><p className="eyebrow">LET'S TALK COFFEE</p><h1>Bir fincan<br/><em>sohbet?</em></h1><p>Sorularınız, iş birlikleri ve akademi hakkında bilgi almak için bize ulaşın.</p></section><section className="contact-panel"><div><p className="eyebrow">FOR COFFEE</p><h2>İletişimde kalalım.</h2><p>Mesajınızı e-posta yoluyla iletebilirsiniz. İletişim formu ve destek kanalları mağaza altyapısıyla birlikte etkinleştirilecektir.</p></div><a className="button button-dark" href="mailto:info@forcoffee.shop">E-posta gönder ↗</a></section><SiteFooter/></main>}
