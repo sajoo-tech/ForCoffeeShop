@@ -1,3 +1,5 @@
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 import Link from "next/link";
 import { products } from "@/lib/products";
 
@@ -9,15 +11,7 @@ export const metadata = {
 export default function CoffeesPage() {
   return (
     <main className="catalog-page">
-      <header className="catalog-header">
-        <Link className="wordmark" href="/">FOR COFFEE<span>®</span></Link>
-        <nav aria-label="Ana menü">
-          <Link href="/kahveler">Kahveler</Link>
-          <Link href="/#akademi">Kahve Akademisi</Link>
-          <Link href="/#hikaye">Hikâyemiz</Link>
-        </nav>
-        <Link className="header-action" href="/">Ana sayfa ↗</Link>
-      </header>
+      <SiteHeader/>
       <section className="catalog-hero">
         <p className="eyebrow">THE FOR COFFEE COLLECTION</p>
         <h1>Kahve <em>koleksiyonu.</em></h1>
@@ -43,11 +37,7 @@ export default function CoffeesPage() {
           ))}
         </div>
       </section>
-      <footer className="catalog-footer">
-        <Link className="wordmark" href="/">FOR COFFEE<span>®</span></Link>
-        <p>Specialty coffee. Thoughtfully crafted.</p>
-        <small>© {new Date().getFullYear()} FOR COFFEE. Tüm hakları saklıdır.</small>
-      </footer>
+      <SiteFooter/>
     </main>
   );
 }
