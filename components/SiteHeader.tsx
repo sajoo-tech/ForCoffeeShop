@@ -6,7 +6,9 @@ const links = [
   { href: "/kahveler", label: "Kahveler" },
   { href: "/kahve-akademisi", label: "Kahve Akademisi" },
   { href: "/kahve-rehberi", label: "Kahve Rehberi" },
+  { href: "/blog", label: "Blog" },
   { href: "/hakkimizda", label: "Hikâyemiz" },
+  { href: "/sikca-sorulan-sorular", label: "SSS" },
   { href: "/iletisim", label: "İletişim" }
 ];
 
