@@ -2,10 +2,10 @@
 import {useMemo,useState} from "react";
 import Link from "next/link";
 import type {CoffeeProduct} from "@/lib/products";
-type Filter="all"|"single-origin"|"blend"|"decaf"|"equipment";
+type Filter="all"|"single-origin"|"blend"|"decaf"|"turkish-coffee"|"equipment";
 export default function CoffeeCatalog({products}:{products:CoffeeProduct[]}){
  const [filter,setFilter]=useState<Filter>("all");const [query,setQuery]=useState("");
- const filters:[Filter,string][]=[["all","Tüm ürünler"],["single-origin","Single Origin"],["blend","Harmanlar"],["decaf","Kafeinsiz"],["equipment","Ekipman"]];
+ const filters:[Filter,string][]=[["all","Tüm ürünler"],["single-origin","Single Origin"],["blend","Harmanlar"],["decaf","Kafeinsiz"],["turkish-coffee","Türk kahvesi"],["equipment","Ekipman"]];
  const shown=useMemo(()=>products.filter(p=>(filter==="all"||p.category===filter)&&[p.name,p.sourceName,p.origin,p.categoryLabel].join(" ").toLocaleLowerCase("tr").includes(query.toLocaleLowerCase("tr"))),[products,filter,query]);
  return <><div className="catalog-controls"><div className="catalog-filters" role="group" aria-label="Ürün kategorisi">{filters.map(([value,label])=><button type="button" key={value} className={filter===value?"active":""} onClick={()=>setFilter(value)}>{label}</button>)}</div><label className="catalog-search"><span>⌕</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Ürün veya menşei ara..." aria-label="Ürün veya menşei ara"/></label></div><div className="catalog-toolbar"><span>{filters.find(x=>x[0]===filter)?.[1]}</span><span>{shown.length} ürün</span></div>{shown.length?<div className="catalog-grid">{shown.map((product,index)=><article className="catalog-card" key={product.slug}><Link className="catalog-photo" href={`/kahveler/${product.slug}`} aria-label={product.name}><img src={product.images[0]} alt={product.name} loading="lazy"/><span>FOR COFFEE</span></Link><p className="eyebrow">{product.categoryLabel}</p><h2><Link href={`/kahveler/${product.slug}`}>{product.name}</Link></h2><p className="catalog-origin">{product.origin}</p><Link className="catalog-link" href={`/kahveler/${product.slug}`}>Ürünü incele ↗</Link></article>)}</div>:<div className="catalog-empty"><h2>Aradığınız ürünü bulamadık.</h2><p>Arama kelimesini değiştirebilir veya farklı bir kategori seçebilirsiniz.</p><button type="button" onClick={()=>{setFilter("all");setQuery("")}}>Filtreleri temizle</button></div>}</>;
 }
